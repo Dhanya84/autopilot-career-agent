@@ -140,13 +140,21 @@ fileUpload.addEventListener('change', e => {
     uploadStatus.textContent = `Reading ${file.name}...`;
     uploadStatus.style.color = "#ffbd2e"; 
     
-    // Simulate parsing the file
-    setTimeout(() => {
-      uploadStatus.textContent = `Parsed successfully!`;
-      uploadStatus.style.color = "#10b981"; 
-      resumeInput.value = `[Parsed from ${file.name}]\n\nJohn Doe\nSoftware Engineer\n\nExperience:\nBuilt an e-commerce platform using React, Node.js, and MongoDB. Deployed on AWS using Docker containers.\n\nEducation:\nB.S. in Computer Science. Coursework included Data Structures, Algorithms, and Machine Learning.`;
-      showToast('Resume uploaded and parsed.');
-    }, 1200);
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      setTimeout(() => {
+        uploadStatus.textContent = `Parsed successfully!`;
+        uploadStatus.style.color = "#10b981"; 
+        resumeInput.value = `[Parsed from ${file.name}]\n\n` + evt.target.result;
+        showToast('Resume uploaded and parsed.');
+      }, 800); // Small fake delay for "parsing" animation
+    };
+    reader.onerror = function() {
+      uploadStatus.textContent = `Error parsing file.`;
+      uploadStatus.style.color = "#ef4444";
+    }
+    // Read the file as text. Works best for .txt files.
+    reader.readAsText(file);
   }
 });
 
