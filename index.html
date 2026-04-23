@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoPilot Career Agent - Agentathon 2026</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- Navigation -->
+  <nav class="glass-nav">
+    <div class="logo gradient-text">🚀 AutoPilot AI</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#inputSection" class="nav-primary">Start Analysis</a>
+    </div>
+  </nav>
+
+  <main>
+    
+    <!-- ==========================================
+         LANDING PAGE HERO
+         ========================================== -->
+    <header class="hero" id="home">
+      <h1 class="gradient-text type-effect">An Autonomous Multi-Agent Career Assistant that Thinks, Decides, and Acts.</h1>
+      <p class="hero-subtext">Beyond job recommendations — intelligent matching, decision-making, and action planning.</p>
+      <button class="primary-btn glow-effect" onclick="document.getElementById('inputSection').scrollIntoView({behavior: 'smooth'})">Start Analysis</button>
+    </header>
+
+    <!-- ==========================================
+         UNIQUE FEATURES SECTION
+         ========================================== -->
+    <section id="features" class="features-section container">
+      <h2 class="text-center section-title gradient-text">Why AutoPilot AI?</h2>
+      <div class="features-grid">
+        <div class="feature-card glass-panel">
+          <h3>🤖 Multi-Agent Collaboration</h3>
+          <p>A swarm of specialized AI agents working together to analyze, match, and strategize your career path.</p>
+        </div>
+        <div class="feature-card glass-panel">
+          <h3>🧠 Decision Intelligence</h3>
+          <p>Sophisticated matching algorithms that don't just find jobs, but calculate the statistical probability of your success.</p>
+        </div>
+        <div class="feature-card glass-panel">
+          <h3>🔍 Explainable AI</h3>
+          <p>Transparent reasoning engine that tells you exactly WHY a role was selected for your specific profile.</p>
+        </div>
+        <div class="feature-card glass-panel">
+          <h3>📈 Self-Improving Loop</h3>
+          <p>Simulates continuous feedback loops to refine job matches and adapt to changing market requirements.</p>
+        </div>
+        <div class="feature-card glass-panel">
+          <h3>🗺️ Career Action Planning</h3>
+          <p>Generates tailored, time-bound roadmaps to bridge skill gaps before your application deadline.</p>
+        </div>
+        <div class="feature-card glass-panel">
+          <h3>🌍 Real-world Impact</h3>
+          <p>Saves students 60+ minutes daily by automating the entire job discovery and application preparation pipeline.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PROFILE INPUT SECTION
+         ========================================== -->
+    <section id="inputSection" class="input-section container">
+      <div class="glass-panel main-form">
+        <h2 class="gradient-text mb-2">Candidate Profile</h2>
+        <p class="mb-2">Enter your details to initiate the autonomous workflow.</p>
+        
+        <div class="form-grid">
+          
+          <div class="input-group full-width">
+            <label>Raw Resume / Profile Data</label>
+            <textarea id="resumeInput" placeholder="Paste your resume content here..."></textarea>
+            <div class="flex-row">
+              <input type="file" id="fileUpload" class="hidden" accept=".pdf,.doc,.docx,.txt">
+              <button id="uploadBtn" class="outline-btn btn-small">📁 Upload Resume</button>
+              <span id="uploadStatus" class="status-text hidden"></span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>LinkedIn Summary (Optional)</label>
+            <input type="text" id="linkedinInput" placeholder="https://linkedin.com/in/...">
+          </div>
+
+          <div class="input-group">
+            <label>Application Deadline</label>
+            <input type="date" id="deadlineInput">
+          </div>
+
+          <div class="input-group full-width">
+            <label>Core Skills (Comma separated)</label>
+            <input type="text" id="skillsInput" placeholder="e.g. Python, SQL, Machine Learning, React" value="Python, HTML, CSS, JavaScript, SQL, Machine Learning">
+          </div>
+          
+        </div>
+
+        <button id="runAgentBtn" class="primary-btn full-width mt-2 glow-effect">🚀 Run Agent</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         MULTI-AGENT WORKFLOW SIMULATION
+         ========================================== -->
+    <section id="workflowSection" class="workflow-section container hidden">
+      <h2 class="text-center gradient-text">Autonomous Agent Pipeline</h2>
+      
+      <div class="agents-pipeline">
+        <!-- Agent Nodes -->
+        <div class="agent-node" id="agent-1">
+          <div class="icon">👁️</div>
+          <span>Resume Analyzer</span>
+        </div>
+        <div class="agent-node" id="agent-2">
+          <div class="icon">🔍</div>
+          <span>Job Finder</span>
+        </div>
+        <div class="agent-node" id="agent-3">
+          <div class="icon">🧠</div>
+          <span>Decision Agent</span>
+        </div>
+        <div class="agent-node" id="agent-4">
+          <div class="icon">⚠️</div>
+          <span>Skill Gap Agent</span>
+        </div>
+        <div class="agent-node" id="agent-5">
+          <div class="icon">✍️</div>
+          <span>Writer Agent</span>
+        </div>
+        <div class="agent-node" id="agent-6">
+          <div class="icon">🗺️</div>
+          <span>Career Planner</span>
+        </div>
+      </div>
+
+      <!-- Terminal Logs -->
+      <div class="terminal glass-panel mt-2">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">autopilot-ai-execution.log</span>
+        </div>
+        <div class="terminal-body" id="terminalConsole">
+          <!-- Logs injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         OUTPUT DASHBOARD
+         ========================================== -->
+    <section id="resultsSection" class="results-dashboard container hidden">
+      <h2 class="text-center gradient-text section-title">Strategic Career Output</h2>
+      
+      <div class="dashboard-grid">
+        
+        <!-- 1. AI CAREER READINESS SCORE -->
+        <div class="glass-panel span-full">
+          <div class="readiness-container">
+            <div class="circular-progress-wrapper">
+              <div class="circular-progress" id="readinessScoreCircle">
+                <span class="progress-value" id="readinessScoreValue">0</span>
+              </div>
+            </div>
+            <div class="score-breakdown">
+              <h3 style="margin-bottom: 1rem;">AI Career Readiness Score</h3>
+              <div class="score-bar-group">
+                <div class="score-label"><span>Resume Quality</span><span id="scoreResume">0%</span></div>
+                <div class="score-bar-bg"><div class="score-bar-fill" id="barResume" style="width: 0%;"></div></div>
+              </div>
+              <div class="score-bar-group">
+                <div class="score-label"><span>Skill Match</span><span id="scoreSkill">0%</span></div>
+                <div class="score-bar-bg"><div class="score-bar-fill" id="barSkill" style="width: 0%;"></div></div>
+              </div>
+              <div class="score-bar-group">
+                <div class="score-label"><span>Projects & Certs</span><span id="scoreProjects">0%</span></div>
+                <div class="score-bar-bg"><div class="score-bar-fill" id="barProjects" style="width: 0%;"></div></div>
+              </div>
+              <div class="improve-score" id="improveScoreTip">
+                Analyzing improvement paths...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SMART CAREER MENTOR (AI COACH) -->
+        <div class="span-full">
+          <div class="mentor-card">
+            <div class="mentor-avatar">🤖</div>
+            <div class="mentor-message" id="mentorMessageContainer">
+              <h4>AutoPilot Mentor Insights</h4>
+              <p id="mentorMessage">Analyzing your profile to generate strategic guidance...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- A. Best Matching Jobs -->
+        <div class="glass-panel span-full">
+          <h3>🏆 Top Recommended Role</h3>
+          <h1 id="topJobTitle" class="gradient-text" style="font-size: 2.5rem;">Loading...</h1>
+          <div class="salary-insight" id="salaryInsight">Expected Salary Range: Calculating...</div>
+          
+          <h4 class="mt-2" style="margin-bottom: 0.5rem;">Smart Application Strategy</h4>
+          <div class="strategy-grid" id="strategyGrid">
+            <!-- Populated via JS -->
+          </div>
+          
+          <!-- Hidden old element for compatibility if needed -->
+          <div class="hidden" id="otherJobsList"></div>
+        </div>
+
+        <!-- MARKET DEMAND & RECRUITER VIEW -->
+        <div class="glass-panel span-full">
+          <div class="dashboard-grid" style="margin-top: 0; gap: 1.5rem;">
+            <div>
+              <h3>📈 Market Demand Intelligence</h3>
+              <p>Top trending skills in your target market:</p>
+              <div id="marketDemandList">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+            <div>
+              <h3>👀 Recruiter View Mode</h3>
+              <p>How HR and ATS systems see your profile:</p>
+              <div class="recruiter-grid">
+                <div class="recruiter-col strengths">
+                  <h4>Strengths</h4>
+                  <ul id="recruiterStrengths"></ul>
+                </div>
+                <div class="recruiter-col weakness">
+                  <h4>Weakness / Gaps</h4>
+                  <ul id="recruiterWeakness"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. Why Selected -->
+        <div class="glass-panel">
+          <h3>⭐ Decision Explainer Engine</h3>
+          <p class="mb-1">Why this job was selected for you:</p>
+          <div id="whySelectedList">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- C. Skill Gap Detection & Certifications -->
+        <div class="glass-panel">
+          <h3>⚠️ Skill Gaps & Certifications</h3>
+          <p>Identified missing requirements:</p>
+          <div id="missingSkillsTags" class="tags-container mb-2">
+            <!-- Populated via JS -->
+          </div>
+          <h4 style="margin-bottom: 0.5rem; color: #4facfe;">Recommended Certifications</h4>
+          <div id="certificationAdvisor">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+        
+        <!-- PROJECT RECOMMENDATION ENGINE -->
+        <div class="glass-panel span-full">
+          <h3>🚀 Project Recommendation Engine</h3>
+          <p>Real portfolio projects based on your missing skills to boost your interview chances:</p>
+          <div class="dashboard-grid" id="projectRecsList" style="margin-top: 1rem;">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- INTERVIEW PREP SIMULATOR -->
+        <div class="glass-panel span-full">
+          <h3>🎙️ AI Interview Prep Simulator</h3>
+          <p>Likely questions for your target role:</p>
+          <div class="interview-grid" id="interviewPrepGrid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- E. Career Planner Agent Output & Tracker -->
+        <div class="glass-panel span-full">
+          <div class="dashboard-grid" style="margin-top: 0;">
+            <div>
+              <h3>🗺️ Action Roadmap</h3>
+              <p class="mb-2">Target Completion Date: <strong id="roadmapDeadline"></strong></p>
+              <div class="roadmap-grid" id="roadmapGrid">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+            <div>
+              <h3>📅 Daily Progress Tracker</h3>
+              <p>Your interactive checklist:</p>
+              <div class="tracker-container">
+                <div id="checklistContainer">
+                  <!-- Populated via JS -->
+                </div>
+                <div class="tracker-progress">
+                  <div class="tracker-progress-text">
+                    <span>Weekly Progress</span>
+                    <span id="trackerProgressValue">0% completed</span>
+                  </div>
+                  <div class="tracker-bar-bg">
+                    <div class="tracker-bar-fill" id="trackerBarFill" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- D. Cover Letter Preview -->
+        <div class="glass-panel span-full">
+          <h3>✍️ Generated Cover Letter Preview</h3>
+          <textarea id="coverLetterOutput" readonly class="cover-letter-preview"></textarea>
+          <button id="copyClBtn" class="primary-btn mt-1">📋 Copy to Clipboard</button>
+        </div>
+
+      </div>
+      
+      <div class="text-center mt-2 mb-4">
+        <button id="resetBtn" class="outline-btn">Run New Profile</button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer>
+    <div class="container text-center">
+      <h3 class="gradient-text">AutoPilot AI</h3>
+      <p>Autonomous AI Agent Project | Student Innovation Hackathon</p>
+      <p class="footer-small">&copy; 2026 Agentathon. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Background Effects -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- Toasts -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
